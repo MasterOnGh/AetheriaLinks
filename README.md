@@ -4,7 +4,7 @@ Cette application permet de rediriger des utilisateurs vers une URL cible à par
 
 ## Prérequis
 
-- Node.js
+- Node.js >=22
 - npm/pnpm/yarn etc
 - une base de donnée (PostgresSQL par défaut)
 
