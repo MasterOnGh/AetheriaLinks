@@ -12,8 +12,8 @@ Cette application permet de rediriger des utilisateurs vers une URL cible à par
 
 1. Clonez le dépôt :
 ```bash
-git clone 
-cd 
+git clone https://github.com/MasterOnGh/AetheriaLinks.git
+cd ./AetheriaLinks
 ```
 2. Installez les dépendances :
 ```bash
