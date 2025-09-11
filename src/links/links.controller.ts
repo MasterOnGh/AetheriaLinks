@@ -37,7 +37,7 @@ export class LinksController {
     @Body('url') url: string,
     @Req() req: Request,
   ): Promise<{ id: string; shortUrl: string; url: string }> {
-    if (!url.startsWith('http://') || url.startsWith('https://')) {
+    if (!url.startsWith('http://') || !url.startsWith('https://')) {
       throw new BadRequestException(
         'URL doit commencer par http:// ou https://',
       );
