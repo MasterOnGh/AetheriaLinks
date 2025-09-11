@@ -7,6 +7,7 @@ import { PrismaClient } from '@prisma/client';
 import { Response, Request } from 'express';
 
 const prisma = new PrismaClient();
+const hostname = process.env.HOSTNAME || 'localhost';
 
 @Injectable()
 export class LinksService {
@@ -15,7 +16,7 @@ export class LinksService {
       where: { id: id },
     });
 
-    res.redirect(link?.url || 'http://localhost:3000/error/notfound');
+    res.redirect(link?.url || 'http://' + hostname + '/error/notfound');
     if (link != null) {
       await this.updateClicks(id);
     }
@@ -45,7 +46,7 @@ export class LinksService {
         url: url,
         clicks: 0,
         ipOrigin: req?.ip || 'unknown',
-        shortUrl: 'http://localhost:3000/' + uuid,
+        shortUrl: 'http://' + hostname + '/' + uuid,
       },
     });
 
