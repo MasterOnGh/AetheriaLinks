@@ -2,9 +2,18 @@
 https://docs.nestjs.com/controllers#controllers
 */
 
-import { Body, Controller, Get, Param, Post, Req, Res } from '@nestjs/common';
+import {
+  BadRequestException,
+  NotFoundException,
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Req,
+  Res,
+} from '@nestjs/common';
 import { LinksService } from './links.service';
-import { isNumber } from '@nestjs/common/utils/shared.utils';
 
 import type { Request, Response } from 'express';
 
@@ -14,18 +23,13 @@ export class LinksController {
 
   @Get(':id')
   async redirect(@Param('id') id: string, @Res() res: Response): Promise<void> {
-    if (isNumber(id)) {
-      res.redirect('http://localhost:3000/error/notfound');
-      return;
-    }
-
     await this.linksService.getLinks(id, res);
     return;
   }
 
   @Get('/error/notfound')
   notfound(): { message: string } {
-    return { message: 'Link not found' };
+    throw new NotFoundException("Le lien recherché n'existe pas.");
   }
 
   @Post('/links/add')
@@ -33,6 +37,11 @@ export class LinksController {
     @Body('url') url: string,
     @Req() req: Request,
   ): Promise<{ id: string; shortUrl: string; url: string }> {
+    if (!url.startsWith('http://') || url.startsWith('https://')) {
+      throw new BadRequestException(
+        'URL doit commencer par http:// ou https://',
+      );
+    }
     return this.linksService.addLink(url, req);
   }
 }
