@@ -11,7 +11,7 @@ const hostname = process.env.HOSTNAME || 'localhost';
 
 @Injectable()
 export class LinksService {
-  async getLinks(id: string, res: Response): Promise<void> {
+  async getLink(id: string, res: Response): Promise<void> {
     const link = await prisma.link.findUnique({
       where: { id: id },
     });
@@ -55,5 +55,28 @@ export class LinksService {
       shortUrl: link.shortUrl,
       url: link.url,
     };
+  }
+
+  async getLinks(
+    limit: number = 10,
+    offset: number = 0,
+  ): Promise<{ id: string; shortUrl: string; url: string; clicks: number }[]> {
+    if (limit > 100) {
+      limit = 100;
+    }
+    const links = await prisma.link.findMany({
+      skip: offset,
+      take: limit,
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return links.map((link) => ({
+      id: link.id,
+      shortUrl: link.shortUrl,
+      url: link.url,
+      clicks: link.clicks,
+    }));
   }
 }

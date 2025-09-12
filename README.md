@@ -21,6 +21,18 @@ pnpm install
 # ou npm install
 ```
 
+---
+## Configuration de l’environnement
+1. Crée un fichier `.env` à la racine du projet :
+2. Plusieurs variables sont disponibles:
+
+- DATABASE_URL: URL de connexion à la base de données, elle est lié au fichier `prisma/schema.prisma`
+- PORT: Port sur lequel l’application va écouter (par défaut 3000)
+- HOSTNAME: Nom d’hôte pour l’application (par défaut localhost)
+- KEY_SPECIAL_REQUEST: Le mot de passe pour des requêtes spécifiques (ex: Renvoit tout les liens crée)
+
+---
+
 ## Configuration de la base de données
 
 1. Modifiez le fichier `prisma/schema.prisma` selon vos besoins.
